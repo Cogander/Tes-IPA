@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal IPA — Kelas 7 SMP Semester 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #21262d;
+    --border: #30363d;
+    --accent: #1f6feb;
+    --accent2: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --purple: #a371f7;
+    --orange: #e3b341;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --bab5: #1f6feb;
+    --bab6: #3fb950;
+    --bab7: #a371f7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-brand { font-size: 1.1rem; font-weight: 700; color: var(--accent2); display: flex; align-items: center; gap: 8px; }
+  .nav-brand span { font-size: 1.4rem; }
+  .nav-score {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a2332 100%);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(31,111,235,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800; color: var(--text); margin-bottom: 0.5rem; }
+  .hero h1 em { color: var(--accent2); font-style: normal; }
+  .hero p { color: var(--muted); font-size: 1rem; margin-bottom: 1.5rem; }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .stat-chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .stat-chip .num { font-size: 1.6rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .stat-chip .lbl { font-size: 0.75rem; color: var(--muted); }
+  .stat-chip.blue .num { color: var(--accent2); }
+  .stat-chip.green .num { color: var(--green); }
+  .stat-chip.purple .num { color: var(--purple); }
+  .stat-chip.gold .num { color: var(--orange); }
+
+  /* ── TABS ── */
+  .tabs-container {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .tab-btn .count {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── FILTERS ── */
+  .filters {
+    padding: 1rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label { font-size: 0.8rem; color: var(--muted); }
+  .filter-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    color: var(--text);
+    border-color: var(--accent2);
+    background: rgba(88,166,255,0.1);
+  }
+  .filter-btn.bab5.active { border-color: var(--bab5); background: rgba(31,111,235,0.15); color: #58a6ff; }
+  .filter-btn.bab6.active { border-color: var(--bab6); background: rgba(63,185,80,0.15); color: #3fb950; }
+  .filter-btn.bab7.active { border-color: var(--bab7); background: rgba(163,113,247,0.15); color: #a371f7; }
+
+  /* ── MAIN ── */
+  .main { max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem; }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: rgba(88,166,255,0.3); }
+  .q-card.answered-correct { border-color: var(--green); }
+  .q-card.answered-wrong { border-color: var(--red); }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px 0;
+  }
+  .q-num {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.78rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .q-bab {
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+  .bab-5 { background: rgba(31,111,235,0.2); color: #58a6ff; }
+  .bab-6 { background: rgba(63,185,80,0.2); color: #3fb950; }
+  .bab-7 { background: rgba(163,113,247,0.2); color: #a371f7; }
+
+  .q-body { padding: 10px 16px 14px; }
+  .q-text { font-size: 0.95rem; font-weight: 500; line-height: 1.5; margin-bottom: 12px; color: var(--text); }
+
+  /* PG options */
+  .options { display: flex; flex-direction: column; gap: 6px; }
+  .option-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 0.88rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent2); background: rgba(88,166,255,0.08); }
+  .option-btn .opt-letter {
+    font-weight: 700;
+    color: var(--accent2);
+    min-width: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    margin-top: 1px;
+  }
+  .option-btn.correct { background: rgba(63,185,80,0.15); border-color: var(--green); color: var(--text); }
+  .option-btn.correct .opt-letter { color: var(--green); }
+  .option-btn.wrong { background: rgba(248,81,73,0.15); border-color: var(--red); color: var(--text); }
+  .option-btn.wrong .opt-letter { color: var(--red); }
+  .option-btn.show-correct { background: rgba(63,185,80,0.08); border-color: rgba(63,185,80,0.4); }
+  .option-btn:disabled { cursor: default; }
+
+  /* Isian */
+  .isian-answer-area {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .isian-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .isian-input:focus { border-color: var(--accent2); }
+  .isian-input.correct { border-color: var(--green); background: rgba(63,185,80,0.1); }
+  .isian-input.wrong { border-color: var(--red); background: rgba(248,81,73,0.1); }
+  .check-btn {
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .check-btn:hover { background: #1a5fd6; }
+  .check-btn:disabled { background: var(--surface2); color: var(--muted); cursor: default; }
+
+  /* Essay */
+  .essay-textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text);
+    resize: vertical;
+    min-height: 100px;
+    outline: none;
+    margin-bottom: 8px;
+    transition: border-color 0.2s;
+  }
+  .essay-textarea:focus { border-color: var(--accent2); }
+
+  .answer-reveal {
+    background: rgba(63,185,80,0.08);
+    border: 1px solid rgba(63,185,80,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    color: var(--green);
+    margin-top: 8px;
+    display: none;
+    line-height: 1.5;
+  }
+  .answer-reveal.visible { display: block; }
+  .answer-reveal strong { color: #3fb950; }
+
+  .reveal-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.82rem;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .reveal-btn:hover { border-color: var(--green); color: var(--green); }
+
+  /* Result feedback */
+  .feedback {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+  .feedback.correct { display: block; color: var(--green); background: rgba(63,185,80,0.1); }
+  .feedback.wrong { display: block; color: var(--red); background: rgba(248,81,73,0.1); }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 4px;
+    overflow: hidden;
+    margin-top: 4px;
+  }
+  .progress-bar { height: 100%; background: var(--green); transition: width 0.4s ease; border-radius: 4px; }
+
+  /* ── EMPTY STATE ── */
+  .empty { text-align: center; padding: 4rem 2rem; color: var(--muted); font-size: 1.1rem; }
+
+  /* ── RESULTS PANEL ── */
+  .results-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    display: none;
+  }
+  .results-panel.visible { display: block; }
+  .results-panel h3 { margin-bottom: 1rem; color: var(--text); }
+  .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; }
+  .result-box { background: var(--surface2); border-radius: 8px; padding: 12px; text-align: center; }
+  .result-box .r-num { font-size: 1.8rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .result-box .r-lbl { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+  .r-correct { color: var(--green); }
+  .r-wrong { color: var(--red); }
+  .r-total { color: var(--accent2); }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .nav { padding: 0 1rem; }
+    .main { padding: 1rem; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    .filters { padding: 0.75rem 1rem; }
+    .tabs-container { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand"><span>🔬</span> Bank Soal IPA Kelas 7</div>
+  <div class="nav-score" id="scoreDisplay">Skor: 0 / 0</div>
+</nav>
+
+<div class="hero">
+  <h1>Bank Soal <em>IPA</em> Interaktif</h1>
+  <p>Kelas VII SMP — Semester 2 — Kurikulum Merdeka 2025/2026</p>
+  <div class="stats-row">
+    <div class="stat-chip blue"><div class="num">80</div><div class="lbl">Pilihan Ganda</div></div>
+    <div class="stat-chip green"><div class="num">35</div><div class="lbl">Isian Singkat</div></div>
+    <div class="stat-chip purple"><div class="num">25</div><div class="lbl">Essay</div></div>
+    <div class="stat-chip gold"><div class="num">140</div><div class="lbl">Total Soal</div></div>
+  </div>
+  <div class="progress-bar-wrap" style="max-width:500px;margin:0 auto;">
+    <div class="progress-bar" id="globalProgress" style="width:0%"></div>
+  </div>
+</div>
+
+<div class="tabs-container">
+  <button class="tab-btn active" onclick="switchTab('pg')" id="tab-pg">📝 Pilihan Ganda <span class="count" id="pgCount">80</span></button>
+  <button class="tab-btn" onclick="switchTab('isian')" id="tab-isian">✏️ Isian Singkat <span class="count" id="isianCount">35</span></button>
+  <button class="tab-btn" onclick="switchTab('essay')" id="tab-essay">📖 Essay <span class="count" id="essayCount">25</span></button>
+</div>
+
+<div class="filters">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" onclick="setFilter('all')">Semua</button>
+  <button class="filter-btn bab5" onclick="setFilter('Bab 5')">🔬 Bab 5 — Klasifikasi</button>
+  <button class="filter-btn bab6" onclick="setFilter('Bab 6')">🌿 Bab 6 — Ekologi</button>
+  <button class="filter-btn bab7" onclick="setFilter('Bab 7')">🌍 Bab 7 — Tata Surya</button>
+</div>
+
+<div class="main">
+  <div class="results-panel" id="resultsPanel">
+    <h3>📊 Hasil Latihan</h3>
+    <div class="results-grid">
+      <div class="result-box"><div class="r-num r-correct" id="r-correct">0</div><div class="r-lbl">Benar</div></div>
+      <div class="result-box"><div class="r-num r-wrong" id="r-wrong">0</div><div class="r-lbl">Salah</div></div>
+      <div class="result-box"><div class="r-num r-total" id="r-answered">0</div><div class="r-lbl">Dijawab</div></div>
+      <div class="result-box"><div class="r-num" id="r-pct" style="color:var(--orange)">0%</div><div class="r-lbl">Akurasi</div></div>
+    </div>
+  </div>
+
+  <div id="questionContainer"></div>
+</div>
+
+<script>
+// ======================= DATA =======================
+const ALL_PG = [
+  {no:1,bab:"Bab 5",soal:"Urutan tingkatan taksonomi dari yang paling umum ke paling khusus adalah...",opsi:["Kingdom – Filum – Kelas – Ordo – Famili – Genus – Spesies","Spesies – Genus – Famili – Ordo – Kelas – Filum – Kingdom","Kingdom – Kelas – Filum – Ordo – Famili – Genus – Spesies","Filum – Kingdom – Ordo – Kelas – Famili – Genus – Spesies"],kunci:0},
+  {no:2,bab:"Bab 5",soal:"Sistem penamaan makhluk hidup dengan dua kata Latin disebut...",opsi:["Tata nama tunggal","Binomial nomenclature","Sistem Aristoteles","Klasifikasi filogenetik"],kunci:1},
+  {no:3,bab:"Bab 5",soal:"Ilmuwan yang pertama kali memperkenalkan sistem binomial nomenclature adalah...",opsi:["Charles Darwin","Gregor Mendel","Carl Linnaeus","Robert Hooke"],kunci:2},
+  {no:4,bab:"Bab 5",soal:"Nama ilmiah harimau adalah Panthera tigris. Kata 'Panthera' menunjukkan tingkatan...",opsi:["Spesies","Famili","Ordo","Genus"],kunci:3},
+  {no:5,bab:"Bab 5",soal:"Penulisan nama ilmiah yang BENAR adalah...",opsi:["panthera tigris","Panthera Tigris","Panthera tigris","PANTHERA TIGRIS"],kunci:2},
+  {no:6,bab:"Bab 5",soal:"Dua makhluk hidup yang termasuk dalam genus yang sama PASTI juga termasuk dalam...",opsi:["Spesies yang sama","Famili yang sama","Ordo yang sama","Semua benar (B dan C)"],kunci:3},
+  {no:7,bab:"Bab 5",soal:"Manusia memiliki nama ilmiah Homo sapiens. Kata 'sapiens' menunjukkan...",opsi:["Genus","Famili","Spesies","Kelas"],kunci:2},
+  {no:8,bab:"Bab 5",soal:"Kingdom Fungi berbeda dari Kingdom Plantae terutama karena jamur...",opsi:["Tidak memiliki dinding sel","Tidak dapat berfotosintesis","Tidak memiliki inti sel","Tidak dapat bereproduksi"],kunci:1},
+  {no:9,bab:"Bab 5",soal:"Makhluk hidup bersel satu yang tidak memiliki membran inti sel termasuk dalam kingdom...",opsi:["Protista","Fungi","Monera","Animalia"],kunci:2},
+  {no:10,bab:"Bab 5",soal:"Ciri utama yang membedakan Kingdom Animalia dari Kingdom Plantae adalah...",opsi:["Animalia memiliki sel eukariotik","Animalia tidak bisa membuat makanan sendiri (heterotrof)","Animalia memiliki DNA","Animalia dapat berkembang biak"],kunci:1},
+  {no:11,bab:"Bab 5",soal:"Virus tidak termasuk ke dalam kingdom manapun karena...",opsi:["Ukurannya terlalu kecil","Tidak memiliki sel dan hanya aktif di dalam inang","Tidak memiliki DNA","Tidak dapat bereproduksi"],kunci:1},
+  {no:12,bab:"Bab 5",soal:"Lumba-lumba dan ikan hiu sama-sama hidup di air, tapi lumba-lumba adalah mamalia. Ini menunjukkan bahwa klasifikasi berdasarkan...",opsi:["Habitat tempat tinggal","Kekerabatan dan ciri biologis","Cara berenang","Ukuran tubuh"],kunci:1},
+  {no:13,bab:"Bab 5",soal:"Filum Chordata mencakup hewan yang memiliki...",opsi:["Cangkang keras","Notokord pada suatu tahap kehidupannya","Kaki bersendi","Rangka luar (eksoskeleton)"],kunci:1},
+  {no:14,bab:"Bab 5",soal:"Kelelawar dan burung sama-sama bisa terbang, namun kelas berbeda karena...",opsi:["Ukuran sayapnya berbeda","Warna tubuhnya berbeda","Kelelawar menyusui anaknya, burung bertelur dan berbulu","Kelelawar aktif malam, burung aktif siang"],kunci:2},
+  {no:15,bab:"Bab 5",soal:"Tumbuhan paku berbeda dari tumbuhan berbiji karena...",opsi:["Tumbuhan paku tidak memiliki akar","Tumbuhan paku berkembang biak dengan spora, bukan biji","Tumbuhan paku tidak memiliki batang","Tumbuhan paku tidak bisa berfotosintesis"],kunci:1},
+  {no:16,bab:"Bab 5",soal:"Hewan Arthropoda memiliki ciri khas berupa...",opsi:["Tulang belakang","Kulit berduri","Kaki beruas-ruas dan rangka luar","Insang untuk bernapas"],kunci:2},
+  {no:17,bab:"Bab 5",soal:"Amfibi seperti katak termasuk kelas Amphibia karena...",opsi:["Hidup di air saja","Hidup di darat saja","Dapat hidup di dua alam serta bertelur di air","Memiliki sisik seperti ikan"],kunci:2},
+  {no:18,bab:"Bab 5",soal:"Dalam sistem klasifikasi 5 kingdom, ganggang (alga) termasuk ke dalam kingdom...",opsi:["Plantae","Monera","Protista","Fungi"],kunci:2},
+  {no:19,bab:"Bab 5",soal:"Jika dua hewan berada dalam ordo yang sama, berarti mereka PASTI juga berada dalam...",opsi:["Genus yang sama","Spesies yang sama","Famili yang sama","Kelas yang sama"],kunci:3},
+  {no:20,bab:"Bab 5",soal:"Tumbuhan dikotil berbeda dari monokotil dalam hal...",opsi:["Kemampuan berfotosintesis","Jumlah keping biji, pola tulang daun, dan susunan berkas pembuluh","Memiliki bunga atau tidak","Hidup di air atau darat"],kunci:1},
+  {no:21,bab:"Bab 5",soal:"Anjing (Canis lupus familiaris) dan serigala (Canis lupus). Ini berarti...",opsi:["Anjing dan serigala berbeda genus","Anjing adalah subspesies dari serigala","Anjing lebih tinggi klasifikasinya dari serigala","Tidak ada hubungan kekerabatan"],kunci:1},
+  {no:22,bab:"Bab 5",soal:"Bakteri termasuk dalam prokariotik karena...",opsi:["Ukurannya sangat kecil","Tidak memiliki membran yang membungkus inti sel","Tidak bisa berkembang biak","Hidup di tempat ekstrem"],kunci:1},
+  {no:23,bab:"Bab 5",soal:"Cumi-cumi, kerang, dan siput termasuk dalam filum yang sama yaitu...",opsi:["Echinodermata","Arthropoda","Mollusca","Annelida"],kunci:2},
+  {no:24,bab:"Bab 5",soal:"Tumbuhan lumut berbeda dari tumbuhan paku dalam hal...",opsi:["Lumut tidak bisa berfotosintesis","Lumut belum memiliki jaringan pengangkut (xilem dan floem)","Lumut tidak memiliki daun","Lumut berkembang biak dengan biji"],kunci:1},
+  {no:25,bab:"Bab 5",soal:"Dua individu disebut satu spesies jika...",opsi:["Bentuk tubuhnya mirip","Habitatnya sama","Dapat kawin dan menghasilkan keturunan yang fertil","Warnanya sama"],kunci:2},
+  {no:26,bab:"Bab 5",soal:"Ciri khas reptilia adalah...",opsi:["Berdarah panas dan menyusui anaknya","Berdarah dingin, berkulit bersisik, dan bertelur di darat","Dapat hidup di air dan darat","Memiliki bulu dan sayap"],kunci:1},
+  {no:27,bab:"Bab 5",soal:"Lebah, kupu-kupu, dan kumbang termasuk kelas Insecta karena ketiganya...",opsi:["Bisa terbang","Memiliki 6 kaki dan tubuh terbagi tiga bagian (kepala, toraks, abdomen)","Hidupnya berkoloni","Warnanya mencolok"],kunci:1},
+  {no:28,bab:"Bab 5",soal:"Jamur tiram mendapatkan nutrisi dengan cara...",opsi:["Berfotosintesis seperti tumbuhan","Menelan makanan padat seperti hewan","Menguraikan dan menyerap zat organik dari lingkungan","Bersimbiosis dengan semua makhluk"],kunci:2},
+  {no:29,bab:"Bab 5",soal:"Amoeba, Paramecium, dan Euglena termasuk dalam kingdom Protista karena...",opsi:["Ketiganya bersel banyak","Ketiganya eukariotik bersel satu atau koloni sederhana","Ketiganya tidak memiliki inti sel","Ketiganya adalah parasit"],kunci:1},
+  {no:30,bab:"Bab 5",soal:"Ciri yang membedakan kingdom Plantae dari kingdom lainnya adalah...",opsi:["Memiliki inti sel","Autotrof dengan klorofil dan memiliki dinding sel dari selulosa","Dapat bergerak bebas","Hidup di darat"],kunci:1},
+  {no:31,bab:"Bab 5",soal:"Echinodermata seperti bintang laut memiliki ciri khas...",opsi:["Tubuh lunak dan bercangkang","Simetri radial dan sistem pembuluh air","Kaki beruas-ruas","Tulang belakang"],kunci:1},
+  {no:32,bab:"Bab 5",soal:"Tumbuhan yang berkembang biak dengan spora dan belum memiliki biji disebut...",opsi:["Gymnospermae","Angiospermae","Cryptogamae","Spermatophyta"],kunci:2},
+  {no:33,bab:"Bab 5",soal:"Penulisan singkatan nama ilmiah yang benar untuk Panthera tigris adalah...",opsi:["P.T.","P. tigris","Pan. tigris","p. tigris"],kunci:1},
+  {no:34,bab:"Bab 5",soal:"Spons laut (porifera) termasuk hewan karena...",opsi:["Dapat bergerak","Tidak bisa berfotosintesis dan bersifat heterotrof","Memiliki tulang belakang","Hidup di dalam air"],kunci:1},
+  {no:35,bab:"Bab 5",soal:"Apa tujuan utama dari sistem klasifikasi makhluk hidup?",opsi:["Menghafal nama-nama Latin","Membuat komunikasi ilmiah lebih mudah dan mengelompokkan organisme berdasarkan kekerabatan","Membedakan makhluk hidup yang berbahaya dan tidak","Menentukan nilai ekonomi suatu makhluk hidup"],kunci:1},
+  // Bab 6
+  {no:36,bab:"Bab 6",soal:"Ilmu yang mempelajari hubungan timbal balik antara makhluk hidup dan lingkungannya disebut...",opsi:["Taksonomi","Ekologi","Genetika","Botani"],kunci:1},
+  {no:37,bab:"Bab 6",soal:"Komponen biotik dalam ekosistem adalah...",opsi:["Air, udara, dan tanah","Cahaya matahari dan suhu","Semua makhluk hidup dalam ekosistem","Bebatuan dan mineral"],kunci:2},
+  {no:38,bab:"Bab 6",soal:"Organisme yang mampu membuat makanan sendiri melalui fotosintesis disebut...",opsi:["Heterotrof","Konsumen","Autotrof/Produsen","Dekomposer"],kunci:2},
+  {no:39,bab:"Bab 6",soal:"Dalam rantai makanan: Padi → Tikus → Ular → Elang, tikus berperan sebagai...",opsi:["Produsen","Konsumen tingkat I","Konsumen tingkat II","Dekomposer"],kunci:1},
+  {no:40,bab:"Bab 6",soal:"Jaring-jaring makanan adalah...",opsi:["Satu rantai makanan tunggal","Kumpulan beberapa rantai makanan yang saling berkaitan","Hubungan antara produsen dan dekomposer saja","Proses fotosintesis dalam ekosistem"],kunci:1},
+  {no:41,bab:"Bab 6",soal:"Organisme yang menguraikan sisa-sisa organisme mati menjadi zat anorganik disebut...",opsi:["Produsen","Konsumen","Predator","Dekomposer/Pengurai"],kunci:3},
+  {no:42,bab:"Bab 6",soal:"Interaksi antara dua organisme di mana keduanya saling diuntungkan disebut...",opsi:["Parasitisme","Komensalisme","Mutualisme","Kompetisi"],kunci:2},
+  {no:43,bab:"Bab 6",soal:"Contoh hubungan parasitisme adalah...",opsi:["Lebah dengan bunga","Ikan remora dengan hiu","Kutu dengan anjing","Jamur mikoriza dengan akar tumbuhan"],kunci:2},
+  {no:44,bab:"Bab 6",soal:"Komensalisme adalah hubungan di mana...",opsi:["Satu pihak untung, satu pihak rugi","Satu pihak untung, satu pihak tidak terpengaruh","Keduanya saling menguntungkan","Keduanya saling merugikan"],kunci:1},
+  {no:45,bab:"Bab 6",soal:"Indonesia memiliki keanekaragaman hayati yang tinggi karena...",opsi:["Terletak di daerah beriklim salju","Terletak di daerah tropis dengan curah hujan tinggi dan beragam pulau","Memiliki wilayah gurun yang luas","Semua hutan sudah dilindungi"],kunci:1},
+  {no:46,bab:"Bab 6",soal:"Tingkatan organisasi kehidupan dari terkecil ke terbesar secara ekologi adalah...",opsi:["Individu → Populasi → Komunitas → Ekosistem → Biosfer","Sel → Jaringan → Organ → Individu → Populasi","Ekosistem → Komunitas → Populasi → Individu","Biosfer → Ekosistem → Individu → Sel"],kunci:0},
+  {no:47,bab:"Bab 6",soal:"Sekumpulan individu sejenis yang hidup di suatu tempat pada waktu yang sama disebut...",opsi:["Komunitas","Ekosistem","Populasi","Biosfer"],kunci:2},
+  {no:48,bab:"Bab 6",soal:"Peristiwa perpindahan energi dari satu organisme ke organisme lain dalam ekosistem disebut...",opsi:["Siklus materi","Aliran energi","Rantai makanan","Piramida ekologi"],kunci:1},
+  {no:49,bab:"Bab 6",soal:"Jika hutan Kalimantan ditebang habis, yang akan terjadi pada populasi orangutan adalah...",opsi:["Populasi meningkat karena lebih banyak makanan","Populasi tetap stabil","Populasi menurun bahkan bisa punah","Orangutan berevolusi menjadi spesies baru"],kunci:2},
+  {no:50,bab:"Bab 6",soal:"Faktor abiotik yang paling penting bagi kehidupan tumbuhan adalah...",opsi:["Kompetitor dan predator","Cahaya matahari, air, dan mineral dari tanah","Jenis hewan yang ada di sekitarnya","Jumlah dekomposer di lingkungan"],kunci:1},
+  {no:51,bab:"Bab 6",soal:"Fauna endemik yang hanya ditemukan di Pulau Komodo adalah...",opsi:["Badak bercula satu","Harimau Jawa","Komodo (Varanus komodoensis)","Cenderawasih"],kunci:2},
+  {no:52,bab:"Bab 6",soal:"Piramida makanan menggambarkan...",opsi:["Hubungan reproduksi antar spesies","Jumlah atau biomassa organisme di setiap tingkat trofik","Proses fotosintesis di ekosistem","Keanekaragaman spesies di suatu wilayah"],kunci:1},
+  {no:53,bab:"Bab 6",soal:"Kegiatan manusia yang PALING merusak keanekaragaman hayati adalah...",opsi:["Berkebun organik","Ekowisata","Deforestasi (penebangan hutan besar-besaran)","Penelitian biologi"],kunci:2},
+  {no:54,bab:"Bab 6",soal:"Hubungan antara lebah dan bunga merupakan contoh...",opsi:["Parasitisme","Predasi","Kompetisi","Mutualisme"],kunci:3},
+  {no:55,bab:"Bab 6",soal:"Garis khayal yang memisahkan fauna tipe Asia dan fauna tipe Australia di Indonesia disebut...",opsi:["Garis Khatulistiwa","Garis Wallace","Garis Tropis","Garis Weber"],kunci:1},
+  // Bab 7
+  {no:56,bab:"Bab 7",soal:"Pusat tata surya kita adalah...",opsi:["Bumi","Bulan","Matahari","Jupiter"],kunci:2},
+  {no:57,bab:"Bab 7",soal:"Jumlah planet dalam tata surya kita adalah...",opsi:["7","8","9","10"],kunci:1},
+  {no:58,bab:"Bab 7",soal:"Urutan planet dari terdekat ke terjauh dari matahari adalah...",opsi:["Merkurius – Venus – Bumi – Mars – Jupiter – Saturnus – Uranus – Neptunus","Venus – Merkurius – Bumi – Mars – Saturnus – Jupiter – Uranus – Neptunus","Merkurius – Bumi – Venus – Mars – Jupiter – Saturnus – Neptunus – Uranus","Mars – Venus – Merkurius – Bumi – Jupiter – Saturnus – Uranus – Neptunus"],kunci:0},
+  {no:59,bab:"Bab 7",soal:"Planet terbesar dalam tata surya adalah...",opsi:["Saturnus","Uranus","Jupiter","Neptunus"],kunci:2},
+  {no:60,bab:"Bab 7",soal:"Pluto tidak lagi dianggap sebagai planet karena...",opsi:["Terlalu jauh dari matahari","Tidak memiliki bulan","Terlalu kecil, gravitasi lemah, dan tidak bisa membersihkan lingkungan orbitnya","Tidak mengorbit matahari"],kunci:2},
+  {no:61,bab:"Bab 7",soal:"Benda langit yang mengorbit planet disebut...",opsi:["Asteroid","Komet","Satelit","Meteor"],kunci:2},
+  {no:62,bab:"Bab 7",soal:"Gerhana matahari terjadi ketika...",opsi:["Bumi berada di antara matahari dan bulan","Bulan berada di antara matahari dan bumi","Matahari berada di antara bumi dan bulan","Bumi jauh dari matahari"],kunci:1},
+  {no:63,bab:"Bab 7",soal:"Gerhana bulan terjadi ketika...",opsi:["Bulan berada di antara matahari dan bumi","Matahari berada di antara bumi dan bulan","Bumi berada di antara matahari dan bulan","Bulan mengorbit terlalu jauh dari bumi"],kunci:2},
+  {no:64,bab:"Bab 7",soal:"Rotasi bumi adalah...",opsi:["Pergerakan bumi mengelilingi matahari","Pergerakan bumi pada porosnya sendiri","Pergerakan bulan mengelilingi bumi","Pergerakan bumi menjauhi matahari"],kunci:1},
+  {no:65,bab:"Bab 7",soal:"Akibat dari rotasi bumi adalah...",opsi:["Pergantian musim","Perbedaan waktu di berbagai belahan bumi dan pergantian siang-malam","Terjadinya gerhana","Pasang surut air laut"],kunci:1},
+  {no:66,bab:"Bab 7",soal:"Revolusi bumi menyebabkan...",opsi:["Pergantian siang dan malam","Perbedaan waktu","Pergantian musim dan perbedaan lamanya siang-malam","Terjadinya angin"],kunci:2},
+  {no:67,bab:"Bab 7",soal:"Periode rotasi bumi adalah sekitar...",opsi:["12 jam","24 jam (1 hari)","365 hari","29,5 hari"],kunci:1},
+  {no:68,bab:"Bab 7",soal:"Periode revolusi bumi mengelilingi matahari adalah sekitar...",opsi:["24 jam","29,5 hari","365,25 hari (1 tahun)","100 tahun"],kunci:2},
+  {no:69,bab:"Bab 7",soal:"Lapisan atmosfer yang mengandung ozon dan menyerap sinar UV adalah...",opsi:["Troposfer","Stratosfer (lapisan ozon)","Mesosfer","Termosfer"],kunci:1},
+  {no:70,bab:"Bab 7",soal:"Komet berbeda dari asteroid karena komet...",opsi:["Ukurannya lebih besar","Mengorbit lebih dekat ke matahari","Memiliki ekor dari gas dan debu saat dekat matahari","Terbuat dari besi dan nikel"],kunci:2},
+  {no:71,bab:"Bab 7",soal:"Fenomena pasang surut air laut disebabkan oleh...",opsi:["Rotasi bumi","Revolusi bumi","Gravitasi bulan (dan matahari)","Angin laut"],kunci:2},
+  {no:72,bab:"Bab 7",soal:"Benda langit yang terbakar ketika memasuki atmosfer bumi disebut...",opsi:["Asteroid","Komet","Satelit","Meteor"],kunci:3},
+  {no:73,bab:"Bab 7",soal:"Sabuk asteroid dalam tata surya terletak di antara orbit planet...",opsi:["Bumi dan Mars","Mars dan Jupiter","Jupiter dan Saturnus","Saturnus dan Uranus"],kunci:1},
+  {no:74,bab:"Bab 7",soal:"Tahun kabisat terjadi setiap 4 tahun sekali karena...",opsi:["Bumi mengalami dua kali rotasi","Akumulasi 0,25 hari dari sisa revolusi bumi setiap tahun (365,25 hari)","Bulan mengalami gerhana","Matahari bergerak lebih lambat"],kunci:1},
+  {no:75,bab:"Bab 7",soal:"Lapisan terluar bumi disebut...",opsi:["Inti","Mantel","Kerak","Astenosfer"],kunci:2},
+  {no:76,bab:"Bab 7",soal:"Planet yang memiliki cincin indah di sekitarnya adalah...",opsi:["Jupiter","Saturnus","Uranus","Neptunus"],kunci:1},
+  {no:77,bab:"Bab 7",soal:"Matahari termasuk benda langit jenis...",opsi:["Planet","Satelit","Bintang","Asteroid"],kunci:2},
+  {no:78,bab:"Bab 7",soal:"Galaksi tempat tata surya kita berada disebut...",opsi:["Andromeda","Bima Sakti (Milky Way)","Triangulum","Whirlpool"],kunci:1},
+  {no:79,bab:"Bab 7",soal:"Planet yang paling dekat dengan matahari adalah...",opsi:["Venus","Mars","Merkurius","Pluto"],kunci:2},
+  {no:80,bab:"Bab 7",soal:"Bumi disebut sebagai 'planet biru' karena...",opsi:["Langit bumi berwarna biru","Sekitar 71% permukaan bumi ditutupi air","Atmosfer bumi mengandung banyak nitrogen","Bumi dikelilingi gas biru"],kunci:1},
+];
+
+const ALL_ISIAN = [
+  {no:1,bab:"Bab 5",soal:"Ilmuwan yang mengembangkan sistem klasifikasi 5 kingdom adalah ___.",jawaban:"Robert Whittaker"},
+  {no:2,bab:"Bab 5",soal:"Tingkatan taksonomi yang paling khusus adalah ___.",jawaban:"Spesies"},
+  {no:3,bab:"Bab 5",soal:"Makhluk hidup yang memiliki membran inti sel disebut ___.",jawaban:"Eukariotik"},
+  {no:4,bab:"Bab 5",soal:"Dalam nama ilmiah Homo sapiens, kata pertama 'Homo' menunjukkan tingkatan ___.",jawaban:"Genus"},
+  {no:5,bab:"Bab 5",soal:"Proses pengelompokan makhluk hidup berdasarkan ciri-ciri yang dimiliki disebut ___.",jawaban:"Taksonomi / Klasifikasi"},
+  {no:6,bab:"Bab 5",soal:"Harimau dan singa berada dalam genus yang sama yaitu ___.",jawaban:"Panthera"},
+  {no:7,bab:"Bab 5",soal:"Salah satu ciri khas mamalia yang membedakannya dari reptilia adalah ___.",jawaban:"Menyusui anaknya / berdarah panas"},
+  {no:8,bab:"Bab 5",soal:"Organisme yang mendapatkan makanan dengan menguraikan organisme mati disebut ___.",jawaban:"Dekomposer / saprofit"},
+  {no:9,bab:"Bab 5",soal:"Tumbuhan yang berkembang biak dengan spora dan belum memiliki biji disebut tumbuhan ___.",jawaban:"Cryptogamae / tumbuhan paku dan lumut"},
+  {no:10,bab:"Bab 5",soal:"Hewan yang memiliki ruas-ruas tubuh, rangka luar, dan kaki beruas termasuk filum ___.",jawaban:"Arthropoda"},
+  {no:11,bab:"Bab 6",soal:"Ilmu yang mempelajari hubungan makhluk hidup dengan lingkungannya disebut ___.",jawaban:"Ekologi"},
+  {no:12,bab:"Bab 6",soal:"Komponen tak hidup dalam ekosistem (seperti air, udara, tanah) disebut komponen ___.",jawaban:"Abiotik"},
+  {no:13,bab:"Bab 6",soal:"Organisme yang dapat membuat makanan sendiri melalui fotosintesis disebut ___.",jawaban:"Autotrof / Produsen"},
+  {no:14,bab:"Bab 6",soal:"Kumpulan beberapa rantai makanan yang saling berhubungan disebut ___.",jawaban:"Jaring-jaring makanan"},
+  {no:15,bab:"Bab 6",soal:"Interaksi di mana satu organisme diuntungkan dan yang lain dirugikan disebut ___.",jawaban:"Parasitisme"},
+  {no:16,bab:"Bab 6",soal:"Interaksi di mana kedua organisme saling mendapat keuntungan disebut ___.",jawaban:"Mutualisme"},
+  {no:17,bab:"Bab 6",soal:"Garis khayal yang memisahkan fauna tipe Asia dan Australia di Indonesia disebut Garis ___.",jawaban:"Wallace"},
+  {no:18,bab:"Bab 6",soal:"Sekumpulan populasi berbeda yang hidup di satu wilayah yang sama disebut ___.",jawaban:"Komunitas"},
+  {no:19,bab:"Bab 6",soal:"Organisme yang memakan bangkai dan sisa-sisa makhluk hidup disebut ___.",jawaban:"Detritivor / Dekomposer"},
+  {no:20,bab:"Bab 6",soal:"Fauna endemik berupa kadal raksasa yang hanya ada di NTT, Indonesia, adalah ___.",jawaban:"Komodo (Varanus komodoensis)"},
+  {no:21,bab:"Bab 6",soal:"Tingkatan tropik pertama dalam rantai makanan selalu ditempati oleh ___.",jawaban:"Produsen (tumbuhan)"},
+  {no:22,bab:"Bab 6",soal:"Sistem yang terdiri dari komponen biotik dan abiotik yang saling berinteraksi disebut ___.",jawaban:"Ekosistem"},
+  {no:23,bab:"Bab 6",soal:"Perpindahan energi dan materi yang terjadi berulang dalam ekosistem disebut ___.",jawaban:"Siklus biogeokimia / siklus materi"},
+  {no:24,bab:"Bab 6",soal:"Hutan hujan tropis Indonesia yang terluas terdapat di pulau ___ dan ___.",jawaban:"Kalimantan dan Papua"},
+  {no:25,bab:"Bab 6",soal:"Hubungan antara ikan remora yang menempel pada hiu tanpa merugikan inangnya disebut ___.",jawaban:"Komensalisme"},
+  {no:26,bab:"Bab 7",soal:"Pusat tata surya yang merupakan bintang terdekat dari bumi adalah ___.",jawaban:"Matahari"},
+  {no:27,bab:"Bab 7",soal:"Perputaran bumi pada porosnya sendiri disebut ___.",jawaban:"Rotasi"},
+  {no:28,bab:"Bab 7",soal:"Pergerakan bumi mengelilingi matahari disebut ___.",jawaban:"Revolusi"},
+  {no:29,bab:"Bab 7",soal:"Planet yang memiliki cincin paling jelas terlihat dari bumi adalah ___.",jawaban:"Saturnus"},
+  {no:30,bab:"Bab 7",soal:"Ketika bulan berada di antara matahari dan bumi, terjadi gerhana ___.",jawaban:"Matahari"},
+  {no:31,bab:"Bab 7",soal:"Benda langit kecil yang terdiri dari batu dan debu yang mengorbit matahari disebut ___.",jawaban:"Asteroid"},
+  {no:32,bab:"Bab 7",soal:"Galaksi tempat tata surya kita berada bernama ___.",jawaban:"Bima Sakti (Milky Way)"},
+  {no:33,bab:"Bab 7",soal:"Waktu yang diperlukan bumi untuk sekali berevolusi mengelilingi matahari adalah sekitar ___ hari.",jawaban:"365,25"},
+  {no:34,bab:"Bab 7",soal:"Lapisan atmosfer yang mengandung ozon berfungsi menyerap sinar UV adalah ___.",jawaban:"Stratosfer"},
+  {no:35,bab:"Bab 7",soal:"Akibat rotasi bumi, kita mengalami pergantian ___ dan ___.",jawaban:"Siang dan malam"},
+];
+
+const ALL_ESSAY = [
+  {no:1,bab:"Bab 5",soal:"Jelaskan mengapa sistem klasifikasi makhluk hidup diperlukan dalam ilmu biologi! Berikan minimal 3 alasan berbeda dan dukung dengan contoh nyata.",panduan:"Siswa menjelaskan: (1) mempermudah komunikasi ilmiah antar ilmuwan; (2) membantu memahami hubungan kekerabatan evolusioner; (3) mempermudah pencarian dan identifikasi spesies baru. Contoh: tanpa nama ilmiah, 'ikan baronang' di Jawa dan 'samadar' di Sulawesi bisa dikira spesies berbeda."},
+  {no:2,bab:"Bab 5",soal:"Tuliskan 7 tingkatan taksonomi dari tertinggi ke terendah! Kemudian masukkan manusia (Homo sapiens) ke dalam setiap tingkatan tersebut secara lengkap.",panduan:"Kingdom: Animalia | Filum: Chordata | Kelas: Mammalia | Ordo: Primates | Famili: Hominidae | Genus: Homo | Spesies: Homo sapiens."},
+  {no:3,bab:"Bab 5",soal:"Bandingkan Kingdom Monera dan Kingdom Protista! Sebutkan minimal 4 perbedaan nyata antara keduanya, serta berikan 2 contoh anggota dari masing-masing kingdom.",panduan:"Monera: prokariotik, tidak ada membran inti, umumnya bersel satu, contoh: bakteri E. coli dan Cyanobacteria. Protista: eukariotik, memiliki membran inti, bisa bersel satu atau banyak, ada yang fotosintetik, contoh: Amoeba dan Paramecium."},
+  {no:4,bab:"Bab 5",soal:"Lumba-lumba dan ikan hiu sama-sama hidup di laut dengan bentuk tubuh mirip. Namun keduanya diklasifikasikan dalam kelas berbeda. Jelaskan mengapa demikian!",panduan:"Lumba-lumba = Mammalia (berdarah panas, menyusui, melahirkan, paru-paru); ikan hiu = Chondrichthyes (berdarah dingin, insang, bertelur). Klasifikasi modern menggunakan kekerabatan evolusi dan ciri biologis mendasar, bukan hanya penampilan atau habitat."},
+  {no:5,bab:"Bab 5",soal:"Apa yang dimaksud dengan binomial nomenclature? Jelaskan aturan penulisannya secara lengkap, kemudian tuliskan nama ilmiah dari 5 makhluk hidup yang kamu ketahui.",panduan:"Binomial nomenclature: sistem penamaan 2 kata Latin oleh Linnaeus. Aturan: (1) kata pertama = genus, kapital; (2) kata kedua = spesies, huruf kecil semua; (3) dicetak miring atau digarisbawahi. Contoh: Homo sapiens, Panthera tigris, Felis catus, Oryza sativa, Canis lupus."},
+  {no:6,bab:"Bab 6",soal:"Jelaskan apa yang dimaksud dengan ekosistem! Sebutkan komponen-komponen penyusun ekosistem beserta contohnya masing-masing.",panduan:"Ekosistem = sistem interaksi makhluk hidup (biotik) dengan lingkungan tak hidup (abiotik). Biotik: produsen (tumbuhan), konsumen (hewan), dekomposer (jamur, bakteri). Abiotik: cahaya matahari, air, udara, tanah, suhu."},
+  {no:7,bab:"Bab 6",soal:"Gambarkan dan jelaskan contoh rantai makanan yang terdiri dari minimal 4 organisme! Sebutkan peran masing-masing organisme tersebut dalam rantai makanan.",panduan:"Contoh: Padi (produsen) → Tikus (konsumen I/herbivora) → Ular (konsumen II/karnivora) → Elang (konsumen III/predator puncak) → Bakteri tanah (dekomposer)."},
+  {no:8,bab:"Bab 6",soal:"Jelaskan perbedaan antara mutualisme, komensalisme, dan parasitisme! Berikan satu contoh nyata untuk masing-masing jenis interaksi tersebut.",panduan:"Mutualisme: keduanya untung (lebah-bunga). Komensalisme: satu untung, satu tidak terpengaruh (ikan remora-hiu). Parasitisme: satu untung, satu rugi (kutu-anjing)."},
+  {no:9,bab:"Bab 6",soal:"Indonesia dikenal sebagai negara dengan keanekaragaman hayati tertinggi di dunia. Jelaskan mengapa Indonesia memiliki keanekaragaman hayati yang sangat tinggi, dan sebutkan 3 upaya pelestarian yang bisa dilakukan!",panduan:"Faktor: iklim tropis, curah hujan tinggi, banyak pulau dengan isolasi geografis, berbagai jenis habitat. Upaya: (1) cagar alam/suaka margasatwa, (2) program penangkaran spesies langka, (3) larangan perburuan liar dan penebangan hutan."},
+  {no:10,bab:"Bab 6",soal:"Apa yang dimaksud dengan piramida makanan? Jelaskan mengapa jumlah organisme pada tingkat trofik yang lebih tinggi selalu lebih sedikit!",panduan:"Piramida makanan menggambarkan jumlah/biomassa/energi di setiap tingkat trofik. Jumlah makin sedikit ke atas karena hanya sekitar 10% energi yang ditransfer ke tingkat berikutnya; 90% hilang sebagai panas."},
+  {no:11,bab:"Bab 6",soal:"Jelaskan dampak negatif penebangan hutan secara besar-besaran (deforestasi) terhadap keanekaragaman hayati dan ekosistem! Sebutkan minimal 4 dampak yang berbeda.",panduan:"Dampak: (1) hilangnya habitat menyebabkan kepunahan spesies, (2) gangguan rantai dan jaring makanan, (3) erosi tanah dan banjir, (4) peningkatan CO2 yang memperburuk perubahan iklim, (5) hilangnya sumber obat-obatan."},
+  {no:12,bab:"Bab 6",soal:"Apa yang dimaksud dengan Garis Wallace dan Garis Weber? Jelaskan pentingnya kedua garis tersebut dalam memahami keanekaragaman fauna Indonesia!",panduan:"Garis Wallace: memisahkan fauna Asia (barat) dan fauna peralihan (tengah). Garis Weber: memisahkan fauna peralihan dan fauna Australia (timur). Penting karena menjelaskan mengapa fauna berbeda drastis meski jaraknya dekat."},
+  {no:13,bab:"Bab 7",soal:"Jelaskan apa yang dimaksud dengan rotasi dan revolusi bumi! Apa saja akibat dari masing-masing gerakan tersebut bagi kehidupan di bumi?",panduan:"Rotasi: bumi berputar pada porosnya, periode ±24 jam. Akibat: siang-malam bergantian, perbedaan waktu. Revolusi: bumi mengelilingi matahari, periode ±365,25 hari. Akibat: pergantian musim, perbedaan lama siang-malam."},
+  {no:14,bab:"Bab 7",soal:"Jelaskan proses terjadinya gerhana matahari dan gerhana bulan! Mengapa gerhana tidak terjadi setiap bulan?",panduan:"Gerhana matahari: Bulan di antara Bumi dan Matahari. Gerhana bulan: Bumi di antara Matahari dan Bulan. Tidak terjadi tiap bulan karena bidang orbit Bulan miring ±5 derajat terhadap ekliptika, sehingga sering tidak segaris lurus."},
+  {no:15,bab:"Bab 7",soal:"Sebutkan dan jelaskan 8 planet dalam tata surya kita! Kelompokkan planet tersebut menjadi planet dalam (inner planets) dan planet luar (outer planets).",panduan:"Planet dalam: Merkurius, Venus, Bumi, Mars. Planet luar: Jupiter, Saturnus, Uranus, Neptunus. Siswa menjelaskan ciri khas masing-masing planet: ukuran, jarak, ciri unik."},
+  {no:16,bab:"Bab 7",soal:"Apa yang dimaksud dengan komet? Jelaskan mengapa komet memiliki ekor dan mengapa ekornya selalu menjauhi matahari!",panduan:"Komet: benda langit tersusun dari es, debu, dan gas beku. Ekor terbentuk saat mendekati matahari karena bahan-bahan menguap. Ekor selalu menjauhi matahari karena didorong oleh angin surya (solar wind)."},
+  {no:17,bab:"Bab 7",soal:"Jelaskan struktur lapisan bumi dari yang paling luar hingga paling dalam! Apa fungsi dari masing-masing lapisan tersebut?",panduan:"Kerak bumi: tempat kehidupan. Mantel: batuan panas/semi-cair, pergerakan lempeng. Inti luar: cair, menghasilkan medan magnet. Inti dalam: padat, suhu sangat tinggi. Medan magnet melindungi dari radiasi matahari."},
+  {no:18,bab:"Bab 7",soal:"Jelaskan mengapa bumi dianggap sebagai planet yang unik dibandingkan planet-planet lain dalam tata surya! Sebutkan minimal 5 alasan.",panduan:"Bumi unik karena: (1) memiliki air cair di permukaan, (2) atmosfer yang tepat (O2, CO2, N2), (3) suhu yang sesuai untuk kehidupan, (4) memiliki medan magnet, (5) jarak ideal dari matahari (zona habitable), (6) memiliki bulan yang menstabilkan kemiringan sumbu."},
+  {no:19,bab:"Bab 7",soal:"Apa yang dimaksud dengan tahun kabisat? Mengapa tahun kabisat diperlukan? Bagaimana cara menentukan apakah suatu tahun merupakan tahun kabisat?",panduan:"Tahun kabisat: tahun dengan 366 hari (Februari = 29 hari). Diperlukan karena revolusi bumi membutuhkan 365,25 hari. Cara menentukan: habis dibagi 4, kecuali tahun abad (habis dibagi 400). Contoh: 2024 kabisat, 1900 bukan kabisat, 2000 kabisat."},
+  {no:20,bab:"Bab 7",soal:"Jelaskan perbedaan antara meteor, meteorit, dan meteoroid! Mengapa meteor bisa terlihat seperti 'bintang jatuh' di langit malam?",panduan:"Meteoroid: benda langit kecil yang melayang di luar angkasa. Meteor: meteoroid yang memasuki atmosfer bumi dan terbakar (bintang jatuh). Meteorit: meteor yang tidak habis terbakar dan sampai ke permukaan bumi. Bintang jatuh = gesekan dengan atmosfer menghasilkan panas dan cahaya."},
+  // Bonus 5 essay
+  {no:21,bab:"Bab 5",soal:"Mengapa bakteri di Kingdom Monera mendapat kingdom sendiri dan tidak dimasukkan ke kingdom Protista? Jelaskan perbedaan mendasar antara keduanya!",panduan:"Bakteri (Monera) = prokariotik: tidak memiliki membran inti, tidak ada organel bermembran, DNA tersebar bebas di sitoplasma. Protista = eukariotik: memiliki membran inti, organel bermembran, DNA dalam inti sel. Perbedaan ini sangat mendasar sehingga dipisahkan menjadi kingdom berbeda."},
+  {no:22,bab:"Bab 6",soal:"Jelaskan apa yang dimaksud dengan siklus karbon dalam ekosistem! Mengapa siklus karbon penting bagi kehidupan di bumi?",panduan:"Siklus karbon: perputaran unsur karbon antara makhluk hidup dan lingkungannya. Proses: fotosintesis menyerap CO2; respirasi, dekomposisi, dan pembakaran melepas CO2. Penting karena karbon adalah unsur dasar penyusun semua makhluk hidup (DNA, protein, lipid) dan mempengaruhi keseimbangan gas rumah kaca."},
+  {no:23,bab:"Bab 6",soal:"Apa yang dimaksud dengan keanekaragaman hayati tingkat gen, spesies, dan ekosistem? Berikan contoh untuk masing-masing tingkatan!",panduan:"Gen: variasi genetik dalam satu spesies (contoh: berbagai ras ayam). Spesies: keberagaman jenis makhluk hidup (contoh: harimau, singa, leopard). Ekosistem: keberagaman habitat/ekosistem (contoh: hutan hujan tropis, padang rumput, terumbu karang)."},
+  {no:24,bab:"Bab 7",soal:"Jelaskan bagaimana terjadinya siang dan malam! Mengapa Indonesia, yang berada di khatulistiwa, memiliki waktu siang dan malam yang hampir sama panjangnya sepanjang tahun?",panduan:"Siang-malam disebabkan rotasi bumi pada porosnya setiap ±24 jam. Sisi yang menghadap matahari = siang; sisi membelakangi = malam. Indonesia di khatulistiwa karena sumbunya tegak lurus terhadap bidang orbit, sehingga tidak terpengaruh kemiringan sumbu (23,5°) yang menyebabkan perbedaan panjang siang-malam di negara bermusim empat."},
+  {no:25,bab:"Bab 7",soal:"Jelaskan mengapa kita selalu melihat sisi bulan yang sama dari bumi! Apa yang dimaksud dengan periode sinodis dan periode sideris bulan?",panduan:"Kita selalu melihat sisi yang sama karena periode rotasi bulan = periode revolusi bulan terhadap bumi (±27,3 hari) — fenomena ini disebut rotasi sinkron. Periode sideris: waktu bulan mengorbit bumi sekali penuh terhadap bintang = 27,3 hari. Periode sinodis: waktu dari satu fase bulan ke fase yang sama berikutnya = ±29,5 hari (karena bumi juga terus bergerak mengelilingi matahari)."},
+];
+
+// ======================= STATE =======================
+let currentTab = 'pg';
+let currentFilter = 'all';
+let score = { correct: 0, wrong: 0, answered: 0 };
+let answered = {};
+
+// ======================= RENDER =======================
+function getFilteredQuestions() {
+  const map = { pg: ALL_PG, isian: ALL_ISIAN, essay: ALL_ESSAY };
+  const data = map[currentTab];
+  if (currentFilter === 'all') return data;
+  return data.filter(q => q.bab === currentFilter);
+}
+
+function render() {
+  const questions = getFilteredQuestions();
+  const container = document.getElementById('questionContainer');
+
+  if (questions.length === 0) {
+    container.innerHTML = '<div class="empty">Tidak ada soal untuk filter ini.</div>';
+    return;
+  }
+
+  container.innerHTML = '';
+
+  questions.forEach((q, idx) => {
+    const key = `${currentTab}-${q.no}`;
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `card-${key}`;
+
+    const babNum = q.bab.replace('Bab ', '');
+    let bodyHTML = '';
+
+    if (currentTab === 'pg') {
+      const state = answered[key];
+      bodyHTML = `<div class="options">` + q.opsi.map((opt, i) => {
+        const letter = ['A','B','C','D'][i];
+        let cls = 'option-btn';
+        let disabled = '';
+        if (state !== undefined) {
+          disabled = 'disabled';
+          if (i === q.kunci) cls += ' correct';
+          else if (i === state && state !== q.kunci) cls += ' wrong';
+        }
+        return `<button class="${cls}" ${disabled} onclick="answerPG('${key}', ${i}, ${q.kunci})">
+          <span class="opt-letter">${letter}</span><span>${opt}</span>
+        </button>`;
+      }).join('') + `</div>`;
+
+      if (state !== undefined) {
+        const correct = state === q.kunci;
+        bodyHTML += `<div class="feedback ${correct ? 'correct' : 'wrong'}">${correct ? '✅ Benar!' : '❌ Salah! Jawaban yang benar: ' + ['A','B','C','D'][q.kunci]}</div>`;
+      }
+    } else if (currentTab === 'isian') {
+      const state = answered[key];
+      bodyHTML = `<div class="isian-answer-area">
+        <input class="isian-input${state ? (state === 'correct' ? ' correct' : ' wrong') : ''}" 
+               id="input-${key}" type="text" placeholder="Ketik jawaban kamu..." 
+               ${state ? 'disabled' : ''}
+               value="${state === 'correct' ? '✓ Benar!' : (state === 'wrong' ? '✗ Coba lagi...' : '')}">
+        <button class="check-btn" id="btn-${key}" onclick="checkIsian('${key}', '${q.jawaban.replace(/'/g,"\\'")}', ${q.no})" ${state ? 'disabled' : ''}>Cek</button>
+      </div>`;
+      if (state) {
+        const correct = state === 'correct';
+        bodyHTML += `<div class="feedback ${correct ? 'correct' : 'wrong'}">${correct ? '✅ Benar!' : '❌ Salah! Kunci: ' + q.jawaban}</div>`;
+      }
+    } else {
+      bodyHTML = `<textarea class="essay-textarea" id="textarea-${key}" placeholder="Tulis jawaban essay kamu di sini..." rows="5"></textarea>
+        <div>
+          <button class="reveal-btn" onclick="toggleReveal('${key}')">👁 Tampilkan Panduan Jawaban</button>
+        </div>
+        <div class="answer-reveal" id="reveal-${key}"><strong>📌 Panduan:</strong> ${q.panduan}</div>`;
+    }
+
+    card.innerHTML = `
+      <div class="q-header">
+        <span class="q-num">No. ${q.no}</span>
+        <span class="q-bab bab-${babNum}">${q.bab}</span>
+      </div>
+      <div class="q-body">
+        <div class="q-text">${q.soal}</div>
+        ${bodyHTML}
+      </div>`;
+
+    container.appendChild(card);
+  });
+}
+
+function answerPG(key, chosen, correct) {
+  if (answered[key] !== undefined) return;
+  answered[key] = chosen;
+  const isCorrect = chosen === correct;
+  score.answered++;
+  if (isCorrect) score.correct++;
+  else score.wrong++;
+  updateScore();
+  render();
+  updateProgress();
+}
+
+function checkIsian(key, jawaban, no) {
+  const inp = document.getElementById(`input-${key}`);
+  if (!inp) return;
+  const val = inp.value.trim().toLowerCase();
+  const keys = jawaban.toLowerCase().split('/').map(k => k.trim());
+  const isCorrect = keys.some(k => val.includes(k) || k.includes(val));
+  answered[key] = isCorrect ? 'correct' : 'wrong';
+  score.answered++;
+  if (isCorrect) score.correct++;
+  else score.wrong++;
+  updateScore();
+  render();
+  updateProgress();
+}
+
+function toggleReveal(key) {
+  const el = document.getElementById(`reveal-${key}`);
+  if (el) el.classList.toggle('visible');
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  render();
+}
+
+function setFilter(filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  render();
+}
+
+function updateScore() {
+  document.getElementById('scoreDisplay').textContent = `Skor: ${score.correct} / ${score.answered}`;
+  document.getElementById('r-correct').textContent = score.correct;
+  document.getElementById('r-wrong').textContent = score.wrong;
+  document.getElementById('r-answered').textContent = score.answered;
+  const pct = score.answered > 0 ? Math.round(score.correct / score.answered * 100) : 0;
+  document.getElementById('r-pct').textContent = pct + '%';
+  if (score.answered > 0) {
+    document.getElementById('resultsPanel').classList.add('visible');
+  }
+}
+
+function updateProgress() {
+  const total = ALL_PG.length + ALL_ISIAN.length;
+  const done = Object.keys(answered).length;
+  const pct = (done / total * 100).toFixed(1);
+  document.getElementById('globalProgress').style.width = pct + '%';
+}
+
+// Init
+render();
+</script>
+</body>
+</html>
